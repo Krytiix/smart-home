@@ -1,0 +1,11 @@
+### Test 1 - Service information
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+### Test 2 - Health check
+GET http://127.0.0.1:8000/health
+Accept: application/json
+
+### Test 3 - Invalid endpoint
+GET http://127.0.0.1:8000/invalid
+Accept: application/json
