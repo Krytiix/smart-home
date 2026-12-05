@@ -1,11 +1,20 @@
-### Test 1 - Service information
-GET http://127.0.0.1:8000/
-Accept: application/json
+### Get household
+GET http://127.0.0.1:8000/api/v1/household
 
-### Test 2 - Health check
-GET http://127.0.0.1:8000/health
-Accept: application/json
+### Get all rooms
+GET http://127.0.0.1:8000/api/v1/household/rooms
 
-### Test 3 - Invalid endpoint
-GET http://127.0.0.1:8000/invalid
-Accept: application/json
+### Get all devices
+GET http://127.0.0.1:8000/api/v1/household/devices
+
+### Get specific device
+GET http://127.0.0.1:8000/api/v1/household/devices/light.living_room
+
+### Get living room devices
+GET http://127.0.0.1:8000/api/v1/household/rooms/living_room/devices
+
+### Get nonexistent device
+GET http://127.0.0.1:8000/api/v1/household/devices/invalid
+
+### Get nonexistent room
+GET http://127.0.0.1:8000/api/v1/household/rooms/invalid/devices
