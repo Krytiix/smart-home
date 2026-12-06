@@ -1,13 +1,16 @@
 from models.device import Device, DeviceType
 from models.room import Room
 from models.household import Household, HouseMode
+from providers.base import HouseholdProvider
 
 
-class SimulationProvider:
+class SimulationProvider(HouseholdProvider):
     def __init__(self):
         self.household = Household(
-            name="ESTATE",
-            mode=HouseMode.HOME,
+            name = "ESTATE",
+            mode = HouseMode.HOME,
+            source = "simulation",
+            occupied = True,
 
             rooms = [
                 Room(

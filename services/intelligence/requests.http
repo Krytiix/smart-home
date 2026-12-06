@@ -18,3 +18,24 @@ GET http://127.0.0.1:8000/api/v1/household/devices/invalid
 
 ### Get nonexistent room
 GET http://127.0.0.1:8000/api/v1/household/rooms/invalid/devices
+
+### Get live household
+GET http://127.0.0.1:8000/api/v1/household
+
+### Get live devices
+GET http://127.0.0.1:8000/api/v1/household/devices
+
+### Get living room lights
+GET http://127.0.0.1:8000/api/v1/household/devices/light.living_room
+
+### Get front door
+GET http://127.0.0.1:8000/api/v1/household/devices/lock.front_door
+
+### Get garage door
+GET http://127.0.0.1:8000/api/v1/household/devices/cover.garage_door
+
+### Get living room devices
+GET http://127.0.0.1:8000/api/v1/household/rooms/living_room/devices
+
+### Get nonexistent device
+GET http://127.0.0.1:8000/api/v1/household/devices/invalid

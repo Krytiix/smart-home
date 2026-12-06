@@ -21,6 +21,9 @@ class Device(BaseModel):
     type: DeviceType
     room_id: str | None = None
     state: str
+    source: str = "simulation"
+    source_entity_id: str | None = None
+
     available: bool = True
 
     attributes: dict[str, Any] = Field(

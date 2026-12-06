@@ -1,10 +1,11 @@
 from models.household import Household
 from models.device import Device
 from models.room import Room
-from providers.simulation import SimulationProvider
+from providers.base import HouseholdProvider
+from providers.factory import create_provider
 
 class HouseholdService:
-    def __init__(self, provider: SimulationProvider):
+    def __init__(self, provider: HouseholdProvider):
         self.provider = provider
 
     def get_household(self) -> Household:
@@ -41,5 +42,5 @@ class HouseholdService:
         ]
 
 household_service = HouseholdService(
-    provider = SimulationProvider()
+    provider = create_provider()
 )
