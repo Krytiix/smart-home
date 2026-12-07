@@ -27,3 +27,12 @@ dist/
 # Certificates and private keys
 *.pem
 *.key
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Testing cache
+.pytest_cache/

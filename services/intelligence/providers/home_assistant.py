@@ -56,7 +56,7 @@ class HomeAssistantProvider(HouseholdProvider):
         state = state_map.get(raw_state, raw_state)
 
         available = raw_state not in (
-            "available",
+            "unavailable",
             "unknown"
         )
 

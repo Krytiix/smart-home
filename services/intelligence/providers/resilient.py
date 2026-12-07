@@ -135,7 +135,7 @@ class ResilientProvider(HouseholdProvider):
                 ):
                     status = ProviderStatus.DEGRADED
                 else:
-                    state = ProviderStatus.OFFLINE
+                    status = ProviderStatus.OFFLINE
             elif self.last_success is not None:
                 status = ProviderStatus.ONLINE
             else:
