@@ -23,6 +23,7 @@ class Device(BaseModel):
     state: str
     source: str = "simulation"
     source_entity_id: str | None = None
+    is_stale: bool = False
 
     available: bool = True
 

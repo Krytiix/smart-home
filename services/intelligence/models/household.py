@@ -15,11 +15,19 @@ class HouseMode(str, Enum):
     EMERGENCY = "emergency"
     UNKNOWN = "unknown"
 
+class SyncStatus(str, Enum):
+    LIVE = "live"
+    STALE = "stale"
+    SIMULATED = "simulated"
+
 class Household(BaseModel):
     name: str
     mode: HouseMode
     source: str = "simulation"
     occupied: bool | None = None
+    sync_status: SyncStatus = SyncStatus.SIMULATED
+    is_stale: bool = False
+    data_age_seconds: float = 0.0
 
     last_synced: datetime = Field(
         default_factory = lambda: datetime.now(timezone.utc)

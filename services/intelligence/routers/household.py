@@ -3,6 +3,7 @@ from models.household import Household
 from models.room import Room
 from models.device import Device
 from services.household_service import household_service
+from models.provider_health import ProviderHealth
 
 router = APIRouter(
     prefix = "/api/v1/household",
@@ -41,3 +42,7 @@ def get_room_devices(room_id: str):
             detail = "Device not found"
         )
     return household_service.get_room_devices(room_id)
+
+@router.get("/health", response_model = ProviderHealth)
+def get_provider_health():
+    return household_service.get_provider_health()

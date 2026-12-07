@@ -3,7 +3,11 @@ from clients.home_assistant import HomeAssistantClient
 from mappings.home_assistant import ENTITY_MAPPINGS
 from models.device import Device
 from models.room import Room
-from models.household import Household, HouseMode
+from models.household import (
+    Household,
+    HouseMode,
+    SyncStatus
+)
 from providers.base import HouseholdProvider
 
 class HomeAssistantProvider(HouseholdProvider):
@@ -103,6 +107,9 @@ class HomeAssistantProvider(HouseholdProvider):
             name = "ESTATE",
             mode = self.get_house_mode(states),
             occupied = self.get_occupancy(states),
+            sync_status = SyncStatus.LIVE,
+            is_stale = False,
+            data_age_seconds = 0.0,
             rooms = self.get_rooms(),
             devices = devices,
             source = "home_assistant",

@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     home_assistant_token: SecretStr = SecretStr("")
     home_assistant_timeout: float = 10.0
 
+    household_cache_enabled: bool = True
+    household_cache_max_age: int = 300
+
     model_config = SettingsConfigDict(
         env_file = ".env",
         env_file_encoding = "utf-8"

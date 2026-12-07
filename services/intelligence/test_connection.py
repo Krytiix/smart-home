@@ -1,5 +1,6 @@
 import httpx
 from clients.home_assistant import home_assistant_client
+from exceptions.provider import ProviderError
 
 try:
     result = home_assistant_client.check_connection()
@@ -14,3 +15,6 @@ except httpx.RequestError as error:
 
 except ValueError as error:
     print(error)
+
+except ProviderError as error:
+    print(f"{error.code}: {error}")

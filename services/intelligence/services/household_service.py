@@ -3,6 +3,13 @@ from models.device import Device
 from models.room import Room
 from providers.base import HouseholdProvider
 from providers.factory import create_provider
+from providers.resilient import ResilientProvider
+from models.provider_health import (
+    ProviderHealth,
+    ProviderStatus
+)
+from exceptions.provider import HouseholdUnavailableError
+
 
 class HouseholdService:
     def __init__(self, provider: HouseholdProvider):
@@ -40,6 +47,21 @@ class HouseholdService:
             device for device in self.get_devices()
             if device.room_id == room_id
         ]
+
+    def get_provider_health(self) -> ProviderHealth:
+        if isinstance(self.provider, ResilientProvider):
+            try:
+                self.provider.get_household()
+
+            except HouseholdUnavailableError:
+                pass
+
+            return self.provider.get_health()
+
+        return ProviderHealth(
+            provider = "simulation",
+            status = ProviderStatus.SIMULATION
+        )
 
 household_service = HouseholdService(
     provider = create_provider()

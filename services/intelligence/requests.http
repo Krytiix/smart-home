@@ -39,3 +39,18 @@ GET http://127.0.0.1:8000/api/v1/household/rooms/living_room/devices
 
 ### Get nonexistent device
 GET http://127.0.0.1:8000/api/v1/household/devices/invalid
+
+### Intelligence application health
+GET http://127.0.0.1:8000/health
+
+### Household provider health
+GET http://127.0.0.1:8000/api/v1/household/health
+
+### Get household state
+GET http://127.0.0.1:8000/api/v1/household
+
+### Get front door state
+GET http://127.0.0.1:8000/api/v1/household/devices/lock.front_door
+
+### Get all devices
+GET http://127.0.0.1:8000/api/v1/household/devices
