@@ -1,0 +1,48 @@
+### Root
+GET http://127.0.0.1:8001/
+
+### Health
+GET http://127.0.0.1:8001/health
+
+### Security status
+GET http://127.0.0.1:8001/api/v1/security/status
+
+### Constitution
+GET http://127.0.0.1:8001/api/v1/security/constitution
+
+### Guardian security status
+
+GET http://127.0.0.1:8001/api/v1/security/status
+
+### Get constitution
+
+GET http://127.0.0.1:8001/api/v1/security/constitution
+
+### Get constitution integrity
+
+GET http://127.0.0.1:8001/api/v1/security/constitution/integrity
+
+### Get privacy policies
+
+GET http://127.0.0.1:8001/api/v1/security/policies?category=privacy
+
+### Get approval requirements
+
+GET http://127.0.0.1:8001/api/v1/security/policies?effect=require_approval
+
+### Get wake-word policy
+
+GET http://127.0.0.1:8001/api/v1/security/policies/EST-011
+
+### Get invalid policy
+
+GET http://127.0.0.1:8001/api/v1/security/policies/EST-999
+
+### Attempt unauthorised policy modification
+
+PATCH http://127.0.0.1:8001/api/v1/security/policies/EST-011
+Content-Type: application/json
+
+{
+  "mandatory": false
+}
