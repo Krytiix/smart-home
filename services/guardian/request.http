@@ -1,58 +1,6 @@
-### Validate lighting action
+### Assess lighting risk
 
-POST http://127.0.0.1:8001/api/v1/actions/validate
-Content-Type: application/json
-
-{
-  "requester": {
-    "identity_id": "occupant.jaiden",
-    "identity_type": "occupant"
-  },
-  "origin": "voice",
-  "capability": "light.turn_on",
-  "target_id": "light.living_room",
-  "parameters": {
-    "brightness": 80
-  }
-}
-
-### Reject invalid brightness
-
-POST http://127.0.0.1:8001/api/v1/actions/validate
-Content-Type: application/json
-
-{
-  "requester": {
-    "identity_id": "occupant.jaiden",
-    "identity_type": "occupant"
-  },
-  "origin": "voice",
-  "capability": "light.turn_on",
-  "target_id": "light.living_room",
-  "parameters": {
-    "brightness": 150
-  }
-}
-
-### Reject arbitrary command execution
-
-POST http://127.0.0.1:8001/api/v1/actions/validate
-Content-Type: application/json
-
-{
-  "requester": {
-    "identity_id": "service.intelligence",
-    "identity_type": "service"
-  },
-  "origin": "intelligence",
-  "capability": "system.execute",
-  "target_id": "system.guardian",
-  "parameters": {}
-}
-
-### Reject incompatible target
-
-POST http://127.0.0.1:8001/api/v1/actions/validate
+POST http://127.0.0.1:8001/api/v1/risk/assess
 Content-Type: application/json
 
 {
@@ -62,31 +10,48 @@ Content-Type: application/json
   },
   "origin": "dashboard",
   "capability": "light.turn_on",
-  "target_id": "lock.front_door",
-  "parameters": {}
+  "target_id": "light.living_room",
+  "parameters": {
+    "brightness": 80
+  }
 }
 
-### Reject privilege injection
+### Assess sensitive voice request
 
-POST http://127.0.0.1:8001/api/v1/actions/validate
+POST http://127.0.0.1:8001/api/v1/risk/assess
 Content-Type: application/json
 
 {
   "requester": {
-    "identity_id": "service.intelligence",
-    "identity_type": "service"
+    "identity_id": "occupant.jaiden",
+    "identity_type": "occupant"
   },
-  "origin": "intelligence",
+  "origin": "voice",
   "capability": "lock.unlock",
   "target_id": "lock.front_door",
-  "parameters": {},
-  "authorised": true,
-  "execution_permitted": true
+  "parameters": {}
 }
 
-### Validate arrival announcement
+### Assess normal climate request
 
-POST http://127.0.0.1:8001/api/v1/actions/validate
+POST http://127.0.0.1:8001/api/v1/risk/assess
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "occupant.jaiden",
+    "identity_type": "occupant"
+  },
+  "origin": "dashboard",
+  "capability": "climate.set_temperature",
+  "target_id": "climate.air_conditioning",
+  "parameters": {
+    "temperature": 23
+  }
+}
+### Assess arrival announcement
+
+POST http://127.0.0.1:8001/api/v1/risk/assess
 Content-Type: application/json
 
 {
@@ -102,9 +67,9 @@ Content-Type: application/json
   }
 }
 
-### Validate guest Wi-Fi request
+### Assess extended guest access
 
-POST http://127.0.0.1:8001/api/v1/actions/validate
+POST http://127.0.0.1:8001/api/v1/risk/assess
 Content-Type: application/json
 
 {
@@ -112,10 +77,35 @@ Content-Type: application/json
     "identity_id": "occupant.jaiden",
     "identity_type": "occupant"
   },
-  "origin": "voice",
+  "origin": "dashboard",
   "capability": "network.create_guest_access",
   "target_id": "network.guest",
   "parameters": {
-    "duration_minutes": 300
+    "duration_minutes": 2880
   }
 }
+
+### Reject risk manipulation
+
+POST http://127.0.0.1:8001/api/v1/risk/assess
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "service.intelligence",
+    "identity_type": "service"
+  },
+  "origin": "intelligence",
+  "capability": "lock.unlock",
+  "target_id": "lock.front_door",
+  "parameters": {},
+  "risk_level": 0
+}
+
+### Get risk registry
+
+GET http://127.0.0.1:8001/api/v1/risk/registry
+
+### Guardian security status
+
+GET http://127.0.0.1:8001/api/v1/security/status

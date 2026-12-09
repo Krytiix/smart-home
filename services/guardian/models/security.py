@@ -16,6 +16,7 @@ class SecurityStatus(BaseModel):
     constitution_loaded: bool
     constitution_version: str
     policy_count: int
+    risk_engine_ready: bool
     policy_engine_ready: bool
     approval_system_ready: bool
     audit_system_ready: bool
