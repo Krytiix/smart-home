@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from config import settings
 from routers.security import router as security_router
 from routers.policies import router as policies_router
+from routers.actions import router as actions_router
 
 app = FastAPI(
     title = settings.app_name,
@@ -14,6 +15,7 @@ app = FastAPI(
 
 app.include_router(security_router)
 app.include_router(policies_router)
+app.include_router(actions_router)
 
 @app.get("/")
 def root():

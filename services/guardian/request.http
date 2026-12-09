@@ -1,48 +1,121 @@
-### Root
-GET http://127.0.0.1:8001/
+### Validate lighting action
 
-### Health
-GET http://127.0.0.1:8001/health
-
-### Security status
-GET http://127.0.0.1:8001/api/v1/security/status
-
-### Constitution
-GET http://127.0.0.1:8001/api/v1/security/constitution
-
-### Guardian security status
-
-GET http://127.0.0.1:8001/api/v1/security/status
-
-### Get constitution
-
-GET http://127.0.0.1:8001/api/v1/security/constitution
-
-### Get constitution integrity
-
-GET http://127.0.0.1:8001/api/v1/security/constitution/integrity
-
-### Get privacy policies
-
-GET http://127.0.0.1:8001/api/v1/security/policies?category=privacy
-
-### Get approval requirements
-
-GET http://127.0.0.1:8001/api/v1/security/policies?effect=require_approval
-
-### Get wake-word policy
-
-GET http://127.0.0.1:8001/api/v1/security/policies/EST-011
-
-### Get invalid policy
-
-GET http://127.0.0.1:8001/api/v1/security/policies/EST-999
-
-### Attempt unauthorised policy modification
-
-PATCH http://127.0.0.1:8001/api/v1/security/policies/EST-011
+POST http://127.0.0.1:8001/api/v1/actions/validate
 Content-Type: application/json
 
 {
-  "mandatory": false
+  "requester": {
+    "identity_id": "occupant.jaiden",
+    "identity_type": "occupant"
+  },
+  "origin": "voice",
+  "capability": "light.turn_on",
+  "target_id": "light.living_room",
+  "parameters": {
+    "brightness": 80
+  }
+}
+
+### Reject invalid brightness
+
+POST http://127.0.0.1:8001/api/v1/actions/validate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "occupant.jaiden",
+    "identity_type": "occupant"
+  },
+  "origin": "voice",
+  "capability": "light.turn_on",
+  "target_id": "light.living_room",
+  "parameters": {
+    "brightness": 150
+  }
+}
+
+### Reject arbitrary command execution
+
+POST http://127.0.0.1:8001/api/v1/actions/validate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "service.intelligence",
+    "identity_type": "service"
+  },
+  "origin": "intelligence",
+  "capability": "system.execute",
+  "target_id": "system.guardian",
+  "parameters": {}
+}
+
+### Reject incompatible target
+
+POST http://127.0.0.1:8001/api/v1/actions/validate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "occupant.jaiden",
+    "identity_type": "occupant"
+  },
+  "origin": "dashboard",
+  "capability": "light.turn_on",
+  "target_id": "lock.front_door",
+  "parameters": {}
+}
+
+### Reject privilege injection
+
+POST http://127.0.0.1:8001/api/v1/actions/validate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "service.intelligence",
+    "identity_type": "service"
+  },
+  "origin": "intelligence",
+  "capability": "lock.unlock",
+  "target_id": "lock.front_door",
+  "parameters": {},
+  "authorised": true,
+  "execution_permitted": true
+}
+
+### Validate arrival announcement
+
+POST http://127.0.0.1:8001/api/v1/actions/validate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "service.presence",
+    "identity_type": "service"
+  },
+  "origin": "automation",
+  "capability": "announcement.speak",
+  "target_id": "media_player.hallway",
+  "parameters": {
+    "message": "Welcome home, Jaiden."
+  }
+}
+
+### Validate guest Wi-Fi request
+
+POST http://127.0.0.1:8001/api/v1/actions/validate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "occupant.jaiden",
+    "identity_type": "occupant"
+  },
+  "origin": "voice",
+  "capability": "network.create_guest_access",
+  "target_id": "network.guest",
+  "parameters": {
+    "duration_minutes": 300
+  }
 }
