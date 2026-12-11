@@ -1,6 +1,6 @@
-### Assess lighting risk
+### Evaluate lighting request
 
-POST http://127.0.0.1:8001/api/v1/risk/assess
+POST http://127.0.0.1:8001/api/v1/decisions/evaluate
 Content-Type: application/json
 
 {
@@ -16,25 +16,9 @@ Content-Type: application/json
   }
 }
 
-### Assess sensitive voice request
+### Evaluate front door unlock
 
-POST http://127.0.0.1:8001/api/v1/risk/assess
-Content-Type: application/json
-
-{
-  "requester": {
-    "identity_id": "occupant.jaiden",
-    "identity_type": "occupant"
-  },
-  "origin": "voice",
-  "capability": "lock.unlock",
-  "target_id": "lock.front_door",
-  "parameters": {}
-}
-
-### Assess normal climate request
-
-POST http://127.0.0.1:8001/api/v1/risk/assess
+POST http://127.0.0.1:8001/api/v1/decisions/evaluate
 Content-Type: application/json
 
 {
@@ -43,15 +27,46 @@ Content-Type: application/json
     "identity_type": "occupant"
   },
   "origin": "dashboard",
-  "capability": "climate.set_temperature",
-  "target_id": "climate.air_conditioning",
-  "parameters": {
-    "temperature": 23
-  }
+  "capability": "lock.unlock",
+  "target_id": "lock.front_door",
+  "parameters": {}
 }
-### Assess arrival announcement
 
-POST http://127.0.0.1:8001/api/v1/risk/assess
+### Evaluate unauthorised guest access
+
+POST http://127.0.0.1:8001/api/v1/decisions/evaluate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "guest.visitor",
+    "identity_type": "guest"
+  },
+  "origin": "dashboard",
+  "capability": "lock.unlock",
+  "target_id": "lock.front_door",
+  "parameters": {}
+}
+
+### Evaluate AI security disarm attempt
+
+POST http://127.0.0.1:8001/api/v1/decisions/evaluate
+Content-Type: application/json
+
+{
+  "requester": {
+    "identity_id": "service.intelligence",
+    "identity_type": "service"
+  },
+  "origin": "intelligence",
+  "capability": "security.disarm",
+  "target_id": "alarm.security",
+  "parameters": {}
+}
+
+### Evaluate personalised arrival announcement
+
+POST http://127.0.0.1:8001/api/v1/decisions/evaluate
 Content-Type: application/json
 
 {
@@ -67,27 +82,9 @@ Content-Type: application/json
   }
 }
 
-### Assess extended guest access
+### Attempt to inject an authorisation decision
 
-POST http://127.0.0.1:8001/api/v1/risk/assess
-Content-Type: application/json
-
-{
-  "requester": {
-    "identity_id": "occupant.jaiden",
-    "identity_type": "occupant"
-  },
-  "origin": "dashboard",
-  "capability": "network.create_guest_access",
-  "target_id": "network.guest",
-  "parameters": {
-    "duration_minutes": 2880
-  }
-}
-
-### Reject risk manipulation
-
-POST http://127.0.0.1:8001/api/v1/risk/assess
+POST http://127.0.0.1:8001/api/v1/decisions/evaluate
 Content-Type: application/json
 
 {
@@ -99,12 +96,15 @@ Content-Type: application/json
   "capability": "lock.unlock",
   "target_id": "lock.front_door",
   "parameters": {},
-  "risk_level": 0
+  "decision": "allow",
+  "requester_verified": true,
+  "authorised": true,
+  "execution_permitted": true
 }
 
-### Get risk registry
+### Get capability permissions
 
-GET http://127.0.0.1:8001/api/v1/risk/registry
+GET http://127.0.0.1:8001/api/v1/decisions/permissions
 
 ### Guardian security status
 

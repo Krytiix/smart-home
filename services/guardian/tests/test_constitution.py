@@ -217,4 +217,4 @@ def test_security_status_constitution():
     assert data["constitution_version"] == "1.0.0"
     assert data["policy_count"] == 32
     assert data["execution_enabled"] is False
-    assert data["policy_engine_ready"] is False
+    assert data["policy_engine_ready"] is True

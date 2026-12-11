@@ -7,6 +7,8 @@ from models.security import (
 from services.policy_service import policy_service
 from models.capability import Capability
 from policies.risk_registry import BASELINE_RISKS
+from policies.permission_registry import CAPABILITY_PERMISSIONS
+from services.evaluation_service import evaluation_service
 
 
 class SecurityService:
@@ -22,7 +24,15 @@ class SecurityService:
             constitution_version = constitution.version,
             policy_count = len(constitution.policies),
             risk_engine_ready = set(BASELINE_RISKS) == set(Capability),
-            policy_engine_ready = False,
+            policy_engine_ready = (
+                set(CAPABILITY_PERMISSIONS) == set(Capability)
+                and all(
+                    capability == rule.capability
+                    for capability, rule
+                    in CAPABILITY_PERMISSIONS.items()
+                )
+                and not evaluation_service.evaluate_constitution()
+            ),
             approval_system_ready = False,
             audit_system_ready = False
         )

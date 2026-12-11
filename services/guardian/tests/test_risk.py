@@ -492,5 +492,5 @@ def test_risk_engine_ready():
     assert response.status_code == 200
 
     assert response.json()["risk_engine_ready"] is True
-    assert response.json()["policy_engine_ready"] is False
+    assert response.json()["policy_engine_ready"] is True
 
